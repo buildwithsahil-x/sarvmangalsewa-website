@@ -2,1221 +2,728 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mission Sarvmangal Sewa Samiti</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <meta name="description" content="Mission Sarvmangal Sewa Samiti is a registered non-profit in Uttarakhand working in education, healthcare, rural development, animal welfare, environment and community seva." />
+  <meta name="theme-color" content="#1d5a34" />
+  <link rel="canonical" href="https://www.sarvmangalsewa.org/" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mission Sarvmangal Sewa Samiti" />
+  <meta property="og:description" content="निस्वार्थ सेवा परमो धर्मः — selfless service across education, healthcare, rural development, animal welfare and environment in Uttarakhand." />
+  <meta property="og:image" content="https://www.sarvmangalsewa.org/og-image.jpg" />
+  <meta property="og:url" content="https://www.sarvmangalsewa.org/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    /*
+      VOICE: warm, humble, trustworthy — a village seva register, not a sales page.
+      IDEA: the samiti's own logo — a green banyan of service with a saffron temple flag.
+      PICTURE: real photos from the ground, full-bleed hero, photo-led work cards.
+      COLOUR + TYPE: logo forest green leads, saffron accent, white ground; Playfair headings, Mukta body (Devanagari-ready).
+      LAYOUT: full-width bands, content max 1200px, everything stacks to one column on phones.
+    */
     :root {
-      --saffron: #FF6B2B;
-      --gold: #FFB347;
-      --teal: #00C2A8;
-      --violet: #7C3AED;
-      --pink: #F43F8E;
-      --green: #22C55E;
-      --white: #FFFFFF;
-      --soft: #F8F6FF;
-      --dark: #1A1035;
-      --glass: rgba(255,255,255,0.18);
-      --glass-border: rgba(255,255,255,0.35);
+      color-scheme: light dark;
+      --green: #1d5a34;
+      --green-deep: #123a22;
+      --leaf: #3f8f4a;
+      --saffron: #e8801a;
+      --saffron-deep: #c9650a;
+      --bg: light-dark(#ffffff, #0f1712);
+      --bg-soft: light-dark(#f4f7f2, #16211a);
+      --card: light-dark(#ffffff, #1b281f);
+      --ink: light-dark(#18241c, #e8efe9);
+      --muted: light-dark(#4f5f54, #a9b8ad);
+      --line: light-dark(#dde6de, #2a3a2f);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(18, 58, 34, 0.10);
     }
+    :root[data-theme=light] { color-scheme: light; }
+    :root[data-theme=dark] { color-scheme: dark; }
+    * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body { background: var(--bg); color: var(--ink); font: 17px/1.65 'Mukta', system-ui, sans-serif; overflow-x: clip; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; line-height: 1.12; text-wrap: balance; }
+    h2 { font-size: clamp(30px, 4.2vw, 46px); margin-bottom: 14px; }
+    h3 { font-size: 22px; }
+    .wrap { max-width: 1200px; margin: 0 auto; }
+    .band { padding: clamp(64px, 8vw, 110px) max(5vw, 18px); }
+    .kicker { color: var(--saffron-deep); font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+    .lead { color: var(--muted); font-size: 18px; max-width: 640px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 12px 26px; border-radius: 999px; border: 0;
+      font: 600 16px 'Mukta', sans-serif; text-decoration: none; cursor: pointer;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--saffron); outline-offset: 3px; }
+    .btn-saffron { background: var(--saffron); color: #fff; box-shadow: 0 6px 18px rgba(232, 128, 26, .35); }
+    .btn-saffron:hover { background: var(--saffron-deep); }
+    .btn-light { background: #fff; color: var(--green-deep); }
+    .btn-ghost { background: rgba(255,255,255,.12); color: #fff; border: 1.5px solid rgba(255,255,255,.55); }
+    .btn-green { background: var(--green); color: #fff; }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    /* ── NAV ── */
+    .nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 50; height: 72px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 0 max(4vw, 16px);
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand img { width: 46px; height: 46px; border-radius: 50%; }
+    .brand b { display: block; font: 700 16px/1.15 'Playfair Display', serif; color: var(--green); }
+    .brand small { display: block; font-size: 12px; color: var(--muted); }
+    .nav-links { display: flex; gap: 26px; list-style: none; align-items: center; }
+    .nav-links a { text-decoration: none; font-weight: 500; font-size: 16px; opacity: .85; }
+    .nav-links a:hover { color: var(--green); opacity: 1; }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .nav .btn { min-height: 42px; padding: 8px 20px; }
+    .menu-btn { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); cursor: pointer; }
+    .menu-btn svg { width: 22px; height: 22px; margin: auto; }
 
-    html { scroll-behavior: smooth; }
+    /* ── HERO ── */
+    .hero { position: relative; min-height: min(100svh, 860px); display: flex; align-items: center; color: #fff; padding: 120px max(5vw, 18px) 80px; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: url('hero/hero-bg.jpg') center 35%/cover no-repeat; transform: scale(1.04); animation: drift 18s ease-in-out infinite alternate; }
+    .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(10,38,20,.92) 0%, rgba(18,58,34,.78) 45%, rgba(18,58,34,.25) 100%); }
+    @keyframes drift { to { transform: scale(1.1) translateX(-1.5%); } }
+    .hero-inner { position: relative; z-index: 1; max-width: 1200px; width: 100%; margin: 0 auto; }
+    .hero-copy { max-width: 640px; }
+    .badge { display: inline-flex; gap: 8px; align-items: center; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); font-size: 14px; margin-bottom: 22px; }
+    .badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--saffron); }
+    .hero h1 { font-size: clamp(40px, 6.4vw, 72px); font-weight: 800; margin-bottom: 14px; }
+    .hero h1 span { color: #ffc27a; }
+    .motto { font-size: clamp(20px, 2.4vw, 26px); font-weight: 500; color: #ffd9ad; margin-bottom: 14px; }
+    .hero p.sub { font-size: 18px; color: rgba(255,255,255,.86); margin-bottom: 32px; max-width: 560px; }
+    .ctas { display: flex; flex-wrap: wrap; gap: 14px; }
 
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--soft);
-      color: var(--dark);
-      overflow-x: hidden;
-    }
+    .stats { position: relative; z-index: 2; max-width: 1100px; margin: -56px auto 0; padding: 0 max(5vw, 18px); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--line); }
+    .stat { padding: 26px 18px; text-align: center; }
+    .stat + .stat { border-left: 1px solid var(--line); }
+    .stat b { display: block; font: 800 clamp(30px, 3.6vw, 42px)/1 'Playfair Display', serif; color: var(--green); }
+    .stat span { font-size: 15px; color: var(--muted); }
 
-    /* ─── NAVBAR ─── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      padding: 0 5%;
-      height: 72px;
-      display: flex; align-items: center; justify-content: space-between;
-      background: rgba(255,255,255,0.72);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(255,255,255,0.5);
-      box-shadow: 0 4px 30px rgba(0,0,0,0.06);
-      transition: all 0.3s ease;
-    }
+    /* ── ABOUT ── */
+    .about-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+    .about-photo { position: relative; }
+    .about-photo img { border-radius: var(--radius); box-shadow: var(--shadow); aspect-ratio: 4/3; object-fit: cover; width: 100%; height: auto; }
+    .about-photo .stamp { aspect-ratio: 1; position: absolute; right: -14px; bottom: -22px; width: 116px; height: 116px; border-radius: 50%; border: 5px solid var(--bg); box-shadow: var(--shadow); }
+    .about-copy p { color: var(--muted); margin-bottom: 16px; }
+    .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+    .pillar { background: var(--bg-soft); border-radius: 14px; padding: 18px; }
+    .pillar h3 { font-size: 18px; color: var(--green); margin-bottom: 6px; }
+    .pillar p { font-size: 15px; margin: 0; }
 
-    .nav-logo {
-      display: flex; align-items: center; gap: 12px;
-      text-decoration: none;
-    }
-    .nav-logo img {
-      height: 44px; width: 44px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--saffron);
-    }
-    .nav-logo-text {
-      display: flex; flex-direction: column;
-    }
-    .nav-logo-text span:first-child {
-      font-family: 'Playfair Display', serif;
-      font-size: 15px; font-weight: 700;
-      color: var(--dark);
-      line-height: 1.2;
-    }
-    .nav-logo-text span:last-child {
-      font-size: 10px; color: var(--saffron);
-      letter-spacing: 0.08em; text-transform: uppercase;
-    }
+    /* ── WORK ── */
+    .work { background: var(--bg-soft); }
+    .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 44px; }
+    .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .work-card { background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; border: 1px solid var(--line); }
+    .work-card figure { aspect-ratio: 4/3; overflow: hidden; background: var(--line); }
+    .work-card figure img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .work-card:hover figure img { transform: scale(1.05); }
+    .work-card .body { padding: 22px 22px 26px; }
+    .work-card h3 { color: var(--green); margin-bottom: 8px; }
+    .work-card p { color: var(--muted); font-size: 16px; margin-bottom: 12px; }
+    .work-card ul { list-style: none; display: grid; gap: 6px; }
+    .work-card li { font-size: 15px; padding-left: 22px; position: relative; }
+    .work-card li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 9px; height: 9px; border-radius: 50%; background: var(--saffron); }
 
-    .nav-links {
-      display: flex; align-items: center; gap: 32px;
-      list-style: none;
-    }
-    .nav-links a {
-      text-decoration: none; font-size: 14px; font-weight: 500;
-      color: var(--dark); opacity: 0.75;
-      transition: all 0.2s;
-      position: relative;
-    }
-    .nav-links a::after {
-      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
-      height: 2px; background: var(--saffron);
-      transform: scaleX(0); transition: transform 0.2s;
-    }
-    .nav-links a:hover { opacity: 1; }
-    .nav-links a:hover::after { transform: scaleX(1); }
+    /* ── SUPPORT / DONATE ── */
+    .support { background: var(--green-deep); color: #fff; position: relative; overflow: hidden; }
+    .support::before { content: ''; position: absolute; width: 520px; height: 520px; right: -160px; top: -200px; border-radius: 50%; background: radial-gradient(circle, rgba(232,128,26,.35), transparent 65%); }
+    .support-grid { position: relative; display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+    .support .kicker { color: #ffc27a; }
+    .support p { color: rgba(255,255,255,.82); margin-bottom: 14px; }
+    .give-card { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); border-radius: var(--radius); padding: 30px; }
+    .give-card h3 { margin-bottom: 14px; }
+    .give-list { list-style: none; display: grid; gap: 12px; margin-bottom: 24px; }
+    .give-list li { display: flex; gap: 12px; align-items: flex-start; color: rgba(255,255,255,.88); font-size: 16px; }
+    .give-list svg { flex: none; width: 22px; height: 22px; color: #ffc27a; margin-top: 2px; }
+    .give-card .btn { width: 100%; }
+    .give-note { font-size: 14px; color: rgba(255,255,255,.7); margin-top: 14px; text-align: center; }
+    .give-extra { margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.18); font-size: 15px; display: grid; gap: 6px; }
+    .give-extra[hidden] { display: none; }
+    .give-extra b { color: #ffc27a; font-weight: 600; }
 
-    .btn-donate {
-      background: linear-gradient(135deg, var(--saffron), var(--pink));
-      color: white; border: none; padding: 10px 24px;
-      border-radius: 50px; font-size: 14px; font-weight: 600;
-      cursor: pointer; text-decoration: none;
-      box-shadow: 0 4px 15px rgba(255,107,43,0.4);
-      transition: all 0.3s;
-    }
-    .btn-donate:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(255,107,43,0.5);
-    }
-
-    /* ─── HERO ─── */
-    #home {
-      min-height: 100vh;
-      position: relative;
-      display: flex; align-items: center;
-      overflow: hidden;
-    }
-
-    .hero-bg {
-      position: absolute; inset: 0;
-      background:
-        linear-gradient(135deg, rgba(124,58,237,0.85) 0%, rgba(255,107,43,0.75) 50%, rgba(0,194,168,0.8) 100%),
-        url('hero/hero-bg.jpg') center/cover no-repeat;
-      z-index: 0;
-    }
-
-    .hero-bg::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse at 20% 50%, rgba(255,179,71,0.3) 0%, transparent 60%),
-                  radial-gradient(ellipse at 80% 20%, rgba(244,63,142,0.25) 0%, transparent 50%);
-    }
-
-    /* Floating blobs */
-    .blob {
-      position: absolute; border-radius: 50%;
-      filter: blur(60px); opacity: 0.4;
-      animation: floatBlob 8s ease-in-out infinite;
-    }
-    .blob-1 { width: 400px; height: 400px; background: var(--gold); top: -100px; right: 10%; animation-delay: 0s; }
-    .blob-2 { width: 300px; height: 300px; background: var(--pink); bottom: -50px; left: 5%; animation-delay: 3s; }
-    .blob-3 { width: 200px; height: 200px; background: var(--teal); top: 40%; right: 25%; animation-delay: 5s; }
-
-    @keyframes floatBlob {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-30px) scale(1.05); }
-    }
-
-    .hero-content {
-      position: relative; z-index: 2;
-      padding: 0 5%; max-width: 700px;
-      margin-top: 72px;
-      animation: fadeUp 1s ease both;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(40px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--glass); border: 1px solid var(--glass-border);
-      backdrop-filter: blur(12px);
-      padding: 8px 16px; border-radius: 50px;
-      color: white; font-size: 13px; font-weight: 500;
-      margin-bottom: 28px;
-      animation: fadeUp 1s ease 0.2s both;
-    }
-    .hero-badge span { opacity: 0.8; }
-
-    .hero-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.8rem, 6vw, 5rem);
-      font-weight: 900; line-height: 1.1;
-      color: white;
-      margin-bottom: 16px;
-      animation: fadeUp 1s ease 0.3s both;
-    }
-    .hero-title em {
-      font-style: italic;
-      background: linear-gradient(90deg, var(--gold), #fff);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-
-    .hero-tagline {
-      font-size: 18px; color: rgba(255,255,255,0.85);
-      margin-bottom: 12px; font-weight: 300; letter-spacing: 0.05em;
-      animation: fadeUp 1s ease 0.4s both;
-    }
-    .hero-sub {
-      font-size: 15px; color: rgba(255,255,255,0.65);
-      margin-bottom: 40px; line-height: 1.7;
-      animation: fadeUp 1s ease 0.5s both;
-    }
-
-    .hero-ctas {
-      display: flex; gap: 16px; flex-wrap: wrap;
-      animation: fadeUp 1s ease 0.6s both;
-    }
-
-    .btn-primary {
-      background: white; color: var(--dark);
-      padding: 14px 32px; border-radius: 50px;
-      font-size: 15px; font-weight: 600;
-      text-decoration: none;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
-      transition: all 0.3s;
-    }
-    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,0.25); }
-
-    .btn-outline {
-      background: var(--glass); border: 1.5px solid var(--glass-border);
-      backdrop-filter: blur(10px);
-      color: white; padding: 14px 32px; border-radius: 50px;
-      font-size: 15px; font-weight: 500;
-      text-decoration: none; transition: all 0.3s;
-    }
-    .btn-outline:hover { background: rgba(255,255,255,0.3); transform: translateY(-3px); }
-
-    /* Hero glass card - floating stats */
-    .hero-stats-card {
-      position: absolute; right: 5%; top: 50%;
-      transform: translateY(-50%);
-      background: rgba(255,255,255,0.15);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(255,255,255,0.3);
-      border-radius: 24px;
-      padding: 36px 32px;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
-      z-index: 2;
-      animation: fadeUp 1s ease 0.7s both;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-    }
-    .stat-item { text-align: center; }
-    .stat-item .num {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.2rem; font-weight: 900; color: white;
-      display: block;
-    }
-    .stat-item .label {
-      font-size: 11px; color: rgba(255,255,255,0.75);
-      text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px;
-    }
-    .stat-divider {
-      grid-column: 1 / -1;
-      height: 1px; background: rgba(255,255,255,0.2);
-      margin: -8px 0;
-    }
-
-    /* ─── SECTION COMMON ─── */
-    section { padding: 100px 5%; }
-
-    .section-label {
-      font-size: 11px; font-weight: 600; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--saffron);
-      margin-bottom: 12px;
-    }
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 800; line-height: 1.2;
-      margin-bottom: 20px;
-    }
-    .section-sub {
-      font-size: 16px; line-height: 1.8;
-      color: #555; max-width: 540px;
-    }
-
-    /* ─── PROGRAMS ─── */
-    #programs {
-      background: white;
-    }
-
-    .programs-header {
-      display: flex; justify-content: space-between; align-items: flex-end;
-      margin-bottom: 60px; flex-wrap: wrap; gap: 24px;
-    }
-
-    .programs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 24px;
-    }
-
-    .program-card {
-      border-radius: 20px; overflow: hidden;
-      position: relative; height: 320px;
-      cursor: pointer;
-      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
-    }
-    .program-card:hover { transform: translateY(-8px) scale(1.02); }
-
-    .program-card img {
-      position:absolute; inset:0; width: 100%; height: 100%; object-fit: cover;
-      transition: transform 0.5s ease; z-index:1;
-    }
-    .program-card:hover img { transform: scale(1.08); }
-
-    .program-overlay {
-      position: absolute; inset: 0; z-index:2;
-      background: linear-gradient(to top, rgba(26,16,53,0.92) 0%, rgba(26,16,53,0.3) 50%, transparent 100%);
-      display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 28px;
-    }
-
-    .program-icon {
-      width: 48px; height: 48px; border-radius: 14px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 22px; margin-bottom: 12px;
-      background: var(--glass); border: 1px solid var(--glass-border);
-      backdrop-filter: blur(8px);
-    }
-    .program-card h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem; color: white; font-weight: 700; margin-bottom: 6px;
-    }
-    .program-card p { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.6; }
-
-    .program-tag {
-      position: absolute; top: 20px; right: 20px; z-index:3;
-      padding: 5px 14px; border-radius: 50px;
-      font-size: 11px; font-weight: 600; letter-spacing: 0.05em;
-      background: var(--glass); border: 1px solid var(--glass-border);
-      backdrop-filter: blur(8px); color: white;
-    }
-
-    /* program card accent colors */
-    .program-card:nth-child(1) .program-icon { background: rgba(255,107,43,0.3); }
-    .program-card:nth-child(2) .program-icon { background: rgba(34,197,94,0.3); }
-    .program-card:nth-child(3) .program-icon { background: rgba(0,194,168,0.3); }
-    .program-card:nth-child(4) .program-icon { background: rgba(244,63,142,0.3); }
-    .program-card:nth-child(5) .program-icon { background: rgba(124,58,237,0.3); }
-
-    /* ─── FUNDRAISERS ─── */
-    #fundraisers {
-      background: linear-gradient(160deg, #F8F6FF 0%, #FFF5F0 100%);
-      position: relative; overflow: hidden;
-    }
-    #fundraisers::before {
-      content: '';
-      position: absolute; top: -200px; right: -200px;
-      width: 600px; height: 600px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,107,43,0.08), transparent 70%);
-    }
-
-    .fundraisers-header {
-      text-align: center; margin-bottom: 64px;
-    }
-    .fundraisers-header .section-sub { margin: 0 auto; }
-
-    .fundraisers-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 28px;
-    }
-
-    .fundraiser-card {
-      border-radius: 24px; overflow: hidden;
-      position: relative; height: 420px;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
-      cursor: pointer;
-      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
-                  box-shadow 0.4s ease;
-    }
-    .fundraiser-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.18);
-    }
-
-    .fundraiser-card img {
-      position:absolute; inset:0; width: 100%; height: 100%; object-fit: cover;
-      transition: transform 0.6s ease; z-index:1;
-    }
-    .fundraiser-card:hover img { transform: scale(1.06); }
-
-    .fundraiser-overlay {
-      position: absolute; inset: 0; z-index:2;
-      background: linear-gradient(
-        to top,
-        rgba(10,5,30,0.97) 0%,
-        rgba(10,5,30,0.75) 45%,
-        rgba(10,5,30,0.15) 100%
-      );
-      display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 28px;
-    }
-
-    .fundraiser-category {
-      position: absolute; top: 20px; left: 20px;
-      padding: 6px 16px; border-radius: 50px;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255,255,255,0.25);
-    }
-
-    .fundraiser-card h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem; color: white; font-weight: 700;
-      margin-bottom: 8px; line-height: 1.3;
-    }
-    .fundraiser-card p {
-      font-size: 13px; color: rgba(255,255,255,0.7);
-      line-height: 1.6; margin-bottom: 20px;
-    }
-
-    .progress-section { margin-bottom: 16px; }
-    .progress-amounts {
-      display: flex; justify-content: space-between; align-items: baseline;
-      margin-bottom: 8px;
-    }
-    .raised-amount {
-      font-size: 1.4rem; font-weight: 700; color: white;
-      font-family: 'Playfair Display', serif;
-    }
-    .raised-amount span { font-size: 14px; color: rgba(255,255,255,0.6); font-family: 'DM Sans'; font-weight: 400; }
-    .goal-amount { font-size: 13px; color: rgba(255,255,255,0.55); }
-
-    .progress-bar-track {
-      height: 6px; background: rgba(255,255,255,0.15);
-      border-radius: 10px; overflow: hidden;
-    }
-    .progress-bar-fill {
-      height: 100%; border-radius: 10px;
-      transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1);
-      position: relative;
-    }
-    .progress-bar-fill::after {
-      content: ''; position: absolute;
-      right: 0; top: -3px;
-      width: 12px; height: 12px; border-radius: 50%;
-      background: inherit;
-      box-shadow: 0 0 8px currentColor;
-    }
-
-    .progress-meta {
-      display: flex; justify-content: space-between; margin-top: 6px;
-    }
-    .pct { font-size: 12px; font-weight: 700; }
-    .days-left { font-size: 12px; color: rgba(255,255,255,0.55); }
-
-    .btn-fund {
-      display: block; text-align: center;
-      padding: 12px; border-radius: 14px;
-      font-size: 14px; font-weight: 600;
-      text-decoration: none; color: white;
-      backdrop-filter: blur(10px);
-      border: 1.5px solid rgba(255,255,255,0.3);
-      background: rgba(255,255,255,0.12);
-      transition: all 0.3s;
-      cursor: pointer;
-    }
-    .btn-fund:hover { background: rgba(255,255,255,0.22); }
-
-    /* card color themes */
-    .fc-orange .fundraiser-category { background: rgba(255,107,43,0.3); color: var(--gold); }
-    .fc-orange .progress-bar-fill { background: linear-gradient(90deg, var(--gold), var(--saffron)); }
-    .fc-orange .pct { color: var(--gold); }
-
-    .fc-teal .fundraiser-category { background: rgba(0,194,168,0.3); color: #7EFFF5; }
-    .fc-teal .progress-bar-fill { background: linear-gradient(90deg, #00C2A8, #7EFFF5); }
-    .fc-teal .pct { color: #7EFFF5; }
-
-    .fc-violet .fundraiser-category { background: rgba(124,58,237,0.3); color: #C4B5FD; }
-    .fc-violet .progress-bar-fill { background: linear-gradient(90deg, var(--violet), #C4B5FD); }
-    .fc-violet .pct { color: #C4B5FD; }
-
-    .fc-pink .fundraiser-category { background: rgba(244,63,142,0.3); color: #FCA5CB; }
-    .fc-pink .progress-bar-fill { background: linear-gradient(90deg, var(--pink), #FCA5CB); }
-    .fc-pink .pct { color: #FCA5CB; }
-
-    /* ─── GALLERY ─── */
-    #gallery {
-      background: white;
-    }
-
-    .gallery-header {
-      display: flex; justify-content: space-between; align-items: flex-end;
-      margin-bottom: 48px; flex-wrap: wrap; gap: 24px;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-auto-rows: 260px;
-      gap: 16px;
-    }
-    .gallery-grid .g-item:first-child {
-      grid-row: span 2;
-    }
-
-    .g-item {
-      border-radius: 16px; overflow: hidden;
-      position: relative; cursor: pointer;
-    }
-    .g-item img {
-      width: 100%; height: 100%; object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-    .g-item:hover img { transform: scale(1.08); }
-    .g-item::after {
-      content: ''; position: absolute; inset: 0;
-      pointer-events: none;
-      background: linear-gradient(to top, rgba(26,16,53,0.5), transparent 50%);
-      opacity: 0; transition: opacity 0.3s;
-    }
-    .g-item:hover::after { opacity: 1; }
-
-    .gallery-placeholder {
-      width: 100%; height: 100%;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 8px; font-size: 13px; color: #aaa;
-    }
-    .gallery-placeholder .ph-icon { font-size: 32px; }
-
-    /* placeholder bg colors, cycling every 6 items */
-    .g-item:nth-child(6n+1) .gallery-placeholder { background: linear-gradient(135deg, #FFE5D8, #FFCBA8); }
-    .g-item:nth-child(6n+2) .gallery-placeholder { background: linear-gradient(135deg, #D8F5EE, #A8ECD8); }
-    .g-item:nth-child(6n+3) .gallery-placeholder { background: linear-gradient(135deg, #E8D8FF, #D0B8FF); }
-    .g-item:nth-child(6n+4) .gallery-placeholder { background: linear-gradient(135deg, #FFD8EC, #FFB8D8); }
-    .g-item:nth-child(6n+5) .gallery-placeholder { background: linear-gradient(135deg, #D8EEFF, #B8D8FF); }
-    .g-item:nth-child(6n+6) .gallery-placeholder { background: linear-gradient(135deg, #FFF5D8, #FFE8A8); }
-
-    .video-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 24px;
-      margin-top: 40px;
-    }
-    .g-item-video {
-      width: 100%; max-width: 340px;
-      display: flex; flex-direction: column; align-items: center;
-      cursor: default; background: #fff;
-      border-radius: 20px; overflow: hidden;
-      border: 1px solid rgba(0,0,0,0.06);
-      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
-      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
-                  box-shadow 0.4s ease;
-    }
-    .g-item-video:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.18);
-    }
-    .g-item-video::after { display: none; }
-    .g-item-video .instagram-media {
-      margin: 0 auto !important;
-      border-radius: 0 !important;
-      border: 0 !important;
-    }
-    .video-watch-link {
-      display: block; width: 100%; box-sizing: border-box;
-      text-align: center; padding: 12px;
-      font-size: 14px; font-weight: 600;
-      text-decoration: none; color: var(--dark);
-      background: rgba(255,179,71,0.15);
-      border-top: 1px solid rgba(0,0,0,0.06);
-      transition: background 0.3s;
-    }
-    .video-watch-link:hover { background: rgba(255,179,71,0.28); }
-
-    /* ─── LIGHTBOX ─── */
-    .lightbox {
-      display: none;
-      position: fixed; inset: 0; z-index: 1000;
-      background: rgba(10,6,26,0.92);
-      align-items: center; justify-content: center;
-      padding: 40px;
-      cursor: zoom-out;
-    }
+    /* ── GALLERY ── */
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); grid-auto-rows: 240px; grid-auto-flow: dense; gap: 16px; }
+    .g-item { border-radius: 14px; overflow: hidden; cursor: zoom-in; background: var(--bg-soft); border: 0; padding: 0; display: block; width: 100%; height: 100%; }
+    .g-item.wide { grid-column: span 2; }
+    .g-item.tall { grid-row: span 2; }
+    .g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s, filter .5s; }
+    .g-item:hover img { transform: scale(1.03); filter: saturate(1.1); }
+    .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 20px; margin-top: 30px; }
+    .video { background: var(--bg-soft); border-radius: 14px; padding: 14px; text-align: center; }
+    .video a.watch { display: inline-block; margin-top: 10px; font-weight: 600; color: var(--green); }
+    .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(6, 18, 10, .94); display: none; align-items: center; justify-content: center; padding: 60px 16px; }
     .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: 100%; max-height: 100%;
-      border-radius: 12px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-      cursor: default;
-    }
-    .lightbox-close {
-      position: absolute; top: 24px; right: 32px;
-      font-size: 36px; color: #fff; line-height: 1;
-      cursor: pointer; opacity: 0.8;
-      transition: opacity 0.2s;
-    }
-    .lightbox-close:hover { opacity: 1; }
+    .lightbox img { max-width: min(1100px, 100%); max-height: 100%; border-radius: 10px; object-fit: contain; }
+    .lb-btn { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 26px; cursor: pointer; display: grid; place-items: center; }
+    .lb-close { top: 14px; right: 14px; }
+    .lb-prev { left: 14px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 14px; top: 50%; transform: translateY(-50%); }
 
-    /* ─── GET INVOLVED ─── */
-    #get-involved {
-      background: linear-gradient(160deg, var(--dark) 0%, #2D1065 100%);
-      position: relative; overflow: hidden;
-    }
-    #get-involved::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-    }
+    /* ── INVOLVED ── */
+    .involved { background: var(--bg-soft); }
+    .inv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .inv { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px; display: flex; flex-direction: column; gap: 12px; }
+    .inv .ico { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; background: color-mix(in srgb, var(--green) 12%, transparent); color: var(--green); }
+    .inv .ico svg { width: 28px; height: 28px; }
+    .inv p { color: var(--muted); font-size: 16px; flex: 1; }
+    .inv .btn { align-self: flex-start; }
 
-    .involved-header {
-      text-align: center; margin-bottom: 64px;
-    }
-    .involved-header .section-title { color: white; }
-    .involved-header .section-label { color: var(--gold); }
-    .involved-header .section-sub { color: rgba(255,255,255,0.6); margin: 0 auto; }
+    /* ── TEAM ── */
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 22px; }
+    .member { text-align: center; padding: 26px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+    .member .avatar { width: 108px; height: 108px; border-radius: 50%; margin: 0 auto 14px; object-fit: cover; background: var(--bg-soft); display: grid; place-items: center; font: 700 34px 'Playfair Display', serif; color: var(--green); border: 3px solid color-mix(in srgb, var(--saffron) 55%, transparent); }
+    .member h3 { font-size: 19px; }
+    .member p { color: var(--saffron-deep); font-size: 15px; font-weight: 600; }
+    .note { font-size: 14px; color: var(--muted); margin-top: 18px; }
 
-    .involved-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 24px; position: relative;
-    }
+    /* ── CONTACT ── */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 6vw, 72px); }
+    .info { list-style: none; display: grid; gap: 18px; margin-top: 26px; }
+    .info li { display: flex; gap: 14px; align-items: flex-start; }
+    .info .ico { flex: none; width: 46px; height: 46px; border-radius: 12px; background: var(--bg-soft); color: var(--green); display: grid; place-items: center; }
+    .info .ico svg { width: 22px; height: 22px; }
+    .info small { display: block; color: var(--muted); font-size: 14px; }
+    .info a, .info span { font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+    .socials { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+    .socials a { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #fff; }
+    .socials svg { width: 20px; height: 20px; }
+    form.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 3vw, 34px); box-shadow: var(--shadow); display: grid; gap: 16px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    label { display: grid; gap: 6px; font-weight: 500; font-size: 15px; }
+    input, select, textarea { font: 16px 'Mukta', sans-serif; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); width: 100%; min-height: 48px; }
+    textarea { min-height: 120px; resize: vertical; }
+    .form-msg { font-size: 15px; color: var(--green); display: none; }
+    .form-msg.show { display: block; }
 
-    .involved-card {
-      border-radius: 24px; padding: 40px 32px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      backdrop-filter: blur(12px);
-      text-align: center;
-      transition: all 0.4s;
-      position: relative; overflow: hidden;
-    }
-    .involved-card:hover {
-      background: rgba(255,255,255,0.1);
-      transform: translateY(-8px);
-      border-color: rgba(255,255,255,0.2);
-    }
-    .involved-card::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0;
-      height: 3px;
-    }
-    .involved-card:nth-child(1)::before { background: linear-gradient(90deg, var(--saffron), var(--gold)); }
-    .involved-card:nth-child(2)::before { background: linear-gradient(90deg, var(--teal), #7EFFF5); }
-    .involved-card:nth-child(3)::before { background: linear-gradient(90deg, var(--pink), #FCA5CB); }
+    /* ── FOOTER ── */
+    footer { background: var(--green-deep); color: rgba(255,255,255,.78); padding: 64px max(5vw, 18px) 28px; }
+    .f-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 36px; }
+    .f-brand { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+    .f-brand img { width: 54px; height: 54px; border-radius: 50%; }
+    .f-brand b { color: #fff; font: 700 18px 'Playfair Display', serif; }
+    footer h4 { color: #fff; font-size: 16px; margin-bottom: 12px; }
+    footer ul { list-style: none; display: grid; gap: 8px; }
+    footer a { text-decoration: none; font-size: 15px; }
+    footer a:hover { color: #ffc27a; }
+    footer p { font-size: 15px; }
+    .reg { display: inline-block; margin-top: 12px; font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); }
+    .f-bottom { max-width: 1200px; margin: 40px auto 0; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.15); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; }
+    .f-bottom span { color: #ffc27a; }
 
-    .involved-icon {
-      width: 72px; height: 72px; border-radius: 20px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 32px; margin: 0 auto 24px;
-    }
-    .involved-card:nth-child(1) .involved-icon { background: rgba(255,107,43,0.15); }
-    .involved-card:nth-child(2) .involved-icon { background: rgba(0,194,168,0.15); }
-    .involved-card:nth-child(3) .involved-icon { background: rgba(244,63,142,0.15); }
+    .wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 40; width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: #fff; display: none; place-items: center; box-shadow: 0 8px 22px rgba(0,0,0,.25); }
+    .wa-float svg { width: 30px; height: 30px; }
 
-    .involved-card h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.4rem; color: white; margin-bottom: 12px;
-    }
-    .involved-card p { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.8; margin-bottom: 32px; }
-
-    .btn-involved {
-      display: inline-block; padding: 12px 28px; border-radius: 50px;
-      font-size: 14px; font-weight: 600; text-decoration: none;
-      transition: all 0.3s; cursor: pointer; border: none;
-    }
-    .btn-vol { background: linear-gradient(135deg, var(--saffron), var(--gold)); color: white; }
-    .btn-don { background: linear-gradient(135deg, var(--teal), #7EFFF5); color: var(--dark); }
-    .btn-par { background: linear-gradient(135deg, var(--pink), #FCA5CB); color: white; }
-    .btn-involved:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
-
-    /* ─── FOOTER ─── */
-    footer {
-      background: #0D0820;
-      color: rgba(255,255,255,0.7);
-      padding: 64px 5% 32px;
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-bg { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
     }
 
-    .footer-grid {
-      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 48px; margin-bottom: 48px;
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1000px) {
+      .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .f-grid { grid-template-columns: 1fr 1fr; }
     }
-
-    .footer-brand {}
-    .footer-brand .logo-area {
-      display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
-    }
-    .footer-brand img {
-      width: 48px; height: 48px; border-radius: 50%; object-fit: cover;
-      border: 2px solid rgba(255,107,43,0.5);
-    }
-    .footer-brand .brand-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 16px; font-weight: 700; color: white;
-    }
-    .footer-brand p { font-size: 14px; line-height: 1.8; max-width: 280px; }
-    .footer-brand .reg {
-      margin-top: 20px; font-size: 12px; opacity: 0.5;
-      border: 1px solid rgba(255,255,255,0.1); display: inline-block;
-      padding: 6px 14px; border-radius: 6px;
-    }
-
-    .footer-col h4 {
-      font-size: 13px; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: white; margin-bottom: 20px;
-    }
-    .footer-col ul { list-style: none; }
-    .footer-col li { margin-bottom: 12px; }
-    .footer-col a {
-      color: rgba(255,255,255,0.55); font-size: 14px; text-decoration: none;
-      transition: color 0.2s;
-    }
-    .footer-col a:hover { color: var(--saffron); }
-
-    .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,0.08);
-      padding-top: 28px;
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 16px;
-    }
-    .footer-bottom p { font-size: 13px; }
-    .footer-tagline {
-      font-family: 'Playfair Display', serif;
-      font-size: 14px; font-style: italic; color: var(--gold); opacity: 0.8;
-    }
-
-    /* ─── RESPONSIVE ─── */
     @media (max-width: 900px) {
-      .hero-stats-card { display: none; }
-      .involved-grid { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-      .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: auto;
+      .menu-btn { display: grid; }
+      .nav-links {
+        position: fixed; top: 72px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
+        background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
+        padding: 8px max(4vw, 16px) 18px; display: none;
       }
-      .gallery-grid .g-item:first-child { grid-row: span 1; }
-      .nav-links { display: none; }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 14px 4px; border-bottom: 1px solid var(--line); font-size: 18px; }
+      .about-grid, .support-grid, .contact-grid { grid-template-columns: 1fr; }
+      .inv-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat:nth-child(3) { border-left: 0; }
+      .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
     }
-
     @media (max-width: 600px) {
-      section { padding: 70px 5%; }
-      .hero-content { padding-top: 20px; }
-      .gallery-grid { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; }
-      .programs-header, .gallery-header { flex-direction: column; align-items: flex-start; }
+      body { font-size: 16px; }
+      .badge { font-size: 13px; }
+      .gallery-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+      .g-item.wide, .g-item.tall { grid-column: auto; grid-row: auto; }
+      .g-item img { height: auto; }
+      .nav .btn { padding: 8px 16px; font-size: 15px; }
+      .hero { padding-top: 110px; min-height: 92svh; }
+      .hero::after { background: linear-gradient(180deg, rgba(10,38,20,.7) 0%, rgba(18,58,34,.88) 70%); }
+      .ctas .btn { flex: 1 1 100%; }
+      .work-grid { grid-template-columns: 1fr; }
+      .pillars { grid-template-columns: 1fr; }
+      .row2 { grid-template-columns: 1fr; }
+      .f-grid { grid-template-columns: 1fr; }
+      .about-photo .stamp { width: 86px; height: 86px; right: 8px; bottom: -18px; }
+      .lb-prev, .lb-next { top: auto; bottom: 14px; transform: none; }
     }
-
-    /* Scroll animations */
-    .reveal {
-      opacity: 0; transform: translateY(30px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+    @media (max-width: 380px) {
+      .brand b { font-size: 14px; }
+      .brand img { width: 38px; height: 38px; }
     }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.3s; }
-    .reveal-delay-4 { transition-delay: 0.4s; }
   </style>
 </head>
 <body>
 
-  <!-- ─── NAVBAR ─── -->
-  <nav>
-    <a href="#home" class="nav-logo">
-      <img src="Logo.jpg" alt="Sarvmangal Logo" onerror="this.style.display='none'"/>
-      <div class="nav-logo-text">
-        <span>Mission Sarvmangal</span>
-        <span>Sewa Samiti</span>
-      </div>
+  <!-- ─── NAV ─── -->
+  <header class="nav" id="nav">
+    <a href="#home" class="brand" aria-label="Mission Sarvmangal Sewa Samiti — home">
+      <img src="logo-512.jpg" alt="" width="46" height="46" />
+      <span><b>Mission Sarvmangal</b><small>Sewa Samiti</small></span>
     </a>
-    <ul class="nav-links">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#programs">Programs</a></li>
-      <li><a href="#fundraisers">Fundraisers</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#get-involved">Get Involved</a></li>
-    </ul>
-    <a href="#" class="btn-donate">Donate Now</a>
-  </nav>
-
-  <!-- ─── HERO ─── -->
-  <section id="home">
-    <div class="hero-bg">
-      <div class="blob blob-1"></div>
-      <div class="blob blob-2"></div>
-      <div class="blob blob-3"></div>
+    <nav aria-label="Main">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Our Work</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#get-involved">Get Involved</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a href="#donate" class="btn btn-saffron js-donate">Donate</a>
+      <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
+  </header>
 
-    <div class="hero-content">
-      <div class="hero-badge">
-        <span>🌸</span>
-        <span>Reg. No: UK0640882025015186</span>
-      </div>
-      <h1 class="hero-title">
-        Serving Every <em>Soul</em> with Compassion
-      </h1>
-      <p class="hero-tagline">निस्वार्थ सेवा परमो धर्मः</p>
-      <p class="hero-sub">
-        Mission Sarvmangal Sewa Samiti is committed to uplifting communities through education, healthcare, rural development, and animal welfare — one selfless act at a time.
-      </p>
-      <div class="hero-ctas">
-        <a href="#fundraisers" class="btn-primary">Support a Cause</a>
-        <a href="#programs" class="btn-outline">Our Programs →</a>
-      </div>
-    </div>
-
-    <div class="hero-stats-card">
-      <div class="stat-item">
-        <span class="num">500+</span>
-        <span class="label">Families Served</span>
-      </div>
-      <div class="stat-item">
-        <span class="num">3</span>
-        <span class="label">Districts</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat-item">
-        <span class="num">4</span>
-        <span class="label">Active Programs</span>
-      </div>
-      <div class="stat-item">
-        <span class="num">2025</span>
-        <span class="label">Est. Year</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── OUR PROGRAMS ─── -->
-  <section id="programs">
-    <div class="programs-header">
-      <div>
-        <p class="section-label reveal">What We Do</p>
-        <h2 class="section-title reveal reveal-delay-1">Our Programs &<br/>Focus Areas</h2>
-      </div>
-      <p class="section-sub reveal reveal-delay-2">
-        Each program is rooted in the belief that every human being deserves dignity, opportunity, and care.
-      </p>
-    </div>
-
-    <div class="programs-grid">
-      <div class="program-card reveal">
-        <img src="programs/education.jpg" alt="Education"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
-        <div style="position:absolute;inset:0;display:flex;width:100%;height:100%;background:linear-gradient(135deg,#FFE5D8,#FFCBA8);align-items:center;justify-content:center;font-size:80px;z-index:0;">📚</div>
-        <div class="program-overlay">
-          <div class="program-icon">📚</div>
-          <h3>Education</h3>
-          <p>Empowering communities through knowledge, literacy, and skill development programs.</p>
-        </div>
-        <span class="program-tag">Core</span>
-      </div>
-
-      <div class="program-card reveal reveal-delay-1">
-        <img src="programs/healthcare.jpg" alt="Healthcare"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
-        <div style="position:absolute;inset:0;display:flex;width:100%;height:100%;background:linear-gradient(135deg,#D8F5EE,#A8ECD8);align-items:center;justify-content:center;font-size:80px;z-index:0;">🏥</div>
-        <div class="program-overlay">
-          <div class="program-icon">🏥</div>
-          <h3>Healthcare</h3>
-          <p>Providing healthcare support and medical camps to underserved rural communities.</p>
-        </div>
-        <span class="program-tag">Active</span>
-      </div>
-
-      <div class="program-card reveal reveal-delay-2">
-        <img src="programs/rural.jpg" alt="Rural Development"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
-        <div style="position:absolute;inset:0;display:flex;width:100%;height:100%;background:linear-gradient(135deg,#D8F5EE,#C8F0C0);align-items:center;justify-content:center;font-size:80px;z-index:0;">🌾</div>
-        <div class="program-overlay">
-          <div class="program-icon">🌾</div>
-          <h3>Rural Development</h3>
-          <p>Sustainable initiatives to empower villages with infrastructure, livelihoods, and resources.</p>
-        </div>
-        <span class="program-tag">Ongoing</span>
-      </div>
-
-      <div class="program-card reveal reveal-delay-3">
-        <img src="programs/animal.jpg" alt="Animal Welfare"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
-        <div style="position:absolute;inset:0;display:flex;width:100%;height:100%;background:linear-gradient(135deg,#FFD8EC,#FFB8D8);align-items:center;justify-content:center;font-size:80px;z-index:0;">🐄</div>
-        <div class="program-overlay">
-          <div class="program-icon">🐄</div>
-          <h3>Animal Welfare</h3>
-          <p>Protecting and caring for animals, honouring their sacred role in our culture and ecosystem.</p>
-        </div>
-        <span class="program-tag">Core</span>
-      </div>
-
-      <div class="program-card reveal reveal-delay-4">
-        <img src="programs/environment.jpg" alt="Environment"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
-        <div style="position:absolute;inset:0;display:flex;width:100%;height:100%;background:linear-gradient(135deg,#D8EEFF,#B8D8FF);align-items:center;justify-content:center;font-size:80px;z-index:0;">🌳</div>
-        <div class="program-overlay">
-          <div class="program-icon">🌳</div>
-          <h3>Environment</h3>
-          <p>Promoting conservation, tree planting, and environmental sustainability for future generations.</p>
-        </div>
-        <span class="program-tag">New</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── FUNDRAISERS ─── -->
-  <section id="fundraisers">
-    <div class="fundraisers-header">
-      <p class="section-label reveal">Active Campaigns</p>
-      <h2 class="section-title reveal reveal-delay-1">Support Our Missions</h2>
-      <p class="section-sub reveal reveal-delay-2">Every rupee you contribute directly funds these active on-ground missions. Watch the progress grow with your support.</p>
-    </div>
-
-    <div class="fundraisers-grid">
-
-      <!-- Card 1 -->
-      <div class="fundraiser-card fc-orange reveal">
-        <img src="fundraisers/education-fund.jpg" alt="Education Fund"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='block'"/>
-        <div style="position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(135deg,#FF6B2B,#FFB347);z-index:0;"></div>
-        <div class="fundraiser-overlay">
-          <span class="fundraiser-category">Education</span>
-          <h3>Books & Stationery for 200 Children</h3>
-          <p>Help us provide school supplies, textbooks, and uniforms to underprivileged children in Uttarakhand villages.</p>
-          <div class="progress-section">
-            <div class="progress-amounts">
-              <div class="raised-amount">₹45,000 <span>raised</span></div>
-              <div class="goal-amount">Goal: ₹1,00,000</div>
-            </div>
-            <div class="progress-bar-track">
-              <div class="progress-bar-fill" style="width: 45%;"></div>
-            </div>
-            <div class="progress-meta">
-              <span class="pct">45% funded</span>
-              <span class="days-left">38 days left</span>
-            </div>
+  <main>
+    <!-- ─── HERO ─── -->
+    <section class="hero" id="home">
+      <div class="hero-bg" role="img" aria-label="Smiling children from the communities we serve"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="badge"><i></i>Registered non-profit · Reg. No. UK0640882025015186</div>
+          <h1>Serving every soul with <span>compassion</span></h1>
+          <p class="motto" lang="hi">निस्वार्थ सेवा परमो धर्मः</p>
+          <p class="sub">From village classrooms to cow shelters, Mission Sarvmangal Sewa Samiti works on the ground in Uttarakhand — bringing education, healthcare and dignity to the people and creatures who need it most.</p>
+          <div class="ctas">
+            <a href="#donate" class="btn btn-saffron js-donate">Support our work</a>
+            <a href="#work" class="btn btn-ghost">See what we do</a>
           </div>
-          <a href="#" class="btn-fund">Donate to This Mission →</a>
         </div>
       </div>
+    </section>
 
-      <!-- Card 2 -->
-      <div class="fundraiser-card fc-teal reveal reveal-delay-1">
-        <img src="fundraisers/healthcare-fund.jpg" alt="Healthcare Fund"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='block'"/>
-        <div style="position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(135deg,#00C2A8,#7EFFF5);z-index:0;"></div>
-        <div class="fundraiser-overlay">
-          <span class="fundraiser-category">Healthcare</span>
-          <h3>Free Medical Camp — 3 Villages</h3>
-          <p>Fund medicines, diagnostic equipment, and doctors' fees for free healthcare camps across three rural villages.</p>
-          <div class="progress-section">
-            <div class="progress-amounts">
-              <div class="raised-amount">₹28,500 <span>raised</span></div>
-              <div class="goal-amount">Goal: ₹75,000</div>
-            </div>
-            <div class="progress-bar-track">
-              <div class="progress-bar-fill" style="width: 38%;"></div>
-            </div>
-            <div class="progress-meta">
-              <span class="pct">38% funded</span>
-              <span class="days-left">52 days left</span>
-            </div>
+    <div class="stats" aria-label="Our reach">
+      <div class="stats-grid">
+        <div class="stat"><b>500+</b><span>Families served</span></div>
+        <div class="stat"><b>3</b><span>Districts</span></div>
+        <div class="stat"><b id="area-count">6</b><span>Areas of work</span></div>
+        <div class="stat"><b>2025</b><span>Established</span></div>
+      </div>
+    </div>
+
+    <!-- ─── ABOUT ─── -->
+    <section class="band" id="about">
+      <div class="wrap about-grid">
+        <div class="about-photo reveal">
+          <img src="gallery/gallery-1.jpg" alt="Our volunteer with women from a village community in Uttarakhand" loading="lazy" width="1280" height="582" />
+          <img class="stamp" src="logo-512.jpg" alt="Mission Sarvmangal Sewa Samiti logo" loading="lazy" />
+        </div>
+        <div class="about-copy reveal">
+          <p class="kicker">Who we are</p>
+          <h2>Seva that starts in the village</h2>
+          <p>Mission Sarvmangal Sewa Samiti was founded in 2025 in Uttarakhand by people who believe that service to others is the highest duty. We work directly with families in the hills — listening first, then acting where help is needed most.</p>
+          <p>Our volunteers teach children, organise health camps, repair homes, care for injured animals, plant trees and keep community traditions alive. Every effort, big or small, is done with the same spirit: <em lang="hi">sarv mangal</em> — the well-being of all.</p>
+          <div class="pillars">
+            <div class="pillar"><h3>Our mission</h3><p>Uplift every community we reach through selfless, on-ground service.</p></div>
+            <div class="pillar"><h3>Our vision</h3><p>Villages where every person and animal lives with dignity and care.</p></div>
+            <div class="pillar"><h3>Our values</h3><p>Compassion, honesty, humility and respect for all life.</p></div>
           </div>
-          <a href="#" class="btn-fund">Donate to This Mission →</a>
         </div>
       </div>
+    </section>
 
-      <!-- Card 3 -->
-      <div class="fundraiser-card fc-violet reveal reveal-delay-2">
-        <img src="fundraisers/animal-fund.jpg" alt="Animal Welfare Fund"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='block'"/>
-        <div style="position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(135deg,#7C3AED,#C4B5FD);z-index:0;"></div>
-        <div class="fundraiser-overlay">
-          <span class="fundraiser-category">Animal Welfare</span>
-          <h3>Gaushala Renovation & Feed Drive</h3>
-          <p>Support renovation of the local gaushala and provide feed for over 80 cows and stray animals this winter.</p>
-          <div class="progress-section">
-            <div class="progress-amounts">
-              <div class="raised-amount">₹62,000 <span>raised</span></div>
-              <div class="goal-amount">Goal: ₹1,50,000</div>
-            </div>
-            <div class="progress-bar-track">
-              <div class="progress-bar-fill" style="width: 41%;"></div>
-            </div>
-            <div class="progress-meta">
-              <span class="pct">41% funded</span>
-              <span class="days-left">24 days left</span>
-            </div>
+    <!-- ─── OUR WORK ─── -->
+    <section class="band work" id="work">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <p class="kicker reveal">What we do</p>
+            <h2 class="reveal">Our areas of work</h2>
           </div>
-          <a href="#" class="btn-fund">Donate to This Mission →</a>
+          <p class="lead reveal">Each area is rooted in one belief — every human being, and every living creature, deserves dignity, opportunity and care.</p>
+        </div>
+        <div class="work-grid" id="work-grid"><!-- filled from WORK_AREAS below --></div>
+      </div>
+    </section>
+
+    <!-- ─── SUPPORT / DONATE ─── -->
+    <section class="band support" id="donate">
+      <div class="wrap support-grid">
+        <div class="reveal">
+          <p class="kicker">Support our work</p>
+          <h2>Your support keeps seva going</h2>
+          <p>Every contribution — big or small — helps us reach more children, families and animals across Uttarakhand. It allows our volunteers to show up again and again, wherever there is need.</p>
+          <p>We are a registered non-profit and are committed to using every rupee carefully and transparently for our charitable work.</p>
+        </div>
+        <div class="give-card reveal">
+          <h3>Your contribution helps us</h3>
+          <ul class="give-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Provide books, stationery and learning support to children</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Run health camps and support medical needs in villages</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Feed and treat cows and stray animals</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Repair homes, plant trees and serve the community</li>
+          </ul>
+          <a href="#donate" class="btn btn-saffron" id="donate-main">Donate now</a>
+          <p class="give-note" id="donate-note">Online donations are opening soon. To contribute today, please write to us at <a href="mailto:contact@sarvmangalsewa.org">contact@sarvmangalsewa.org</a>.</p>
+          <div class="give-extra" id="give-extra" hidden></div>
         </div>
       </div>
+    </section>
 
-      <!-- Card 4 -->
-      <div class="fundraiser-card fc-pink reveal reveal-delay-3">
-        <img src="fundraisers/environment-fund.jpg" alt="Environment Fund"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='block'"/>
-        <div style="position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(135deg,#F43F8E,#FCA5CB);z-index:0;"></div>
-        <div class="fundraiser-overlay">
-          <span class="fundraiser-category">Environment</span>
-          <h3>Plant 1000 Trees — Monsoon Drive</h3>
-          <p>Help us purchase saplings, tools, and community training kits for our upcoming mass tree-planting campaign.</p>
-          <div class="progress-section">
-            <div class="progress-amounts">
-              <div class="raised-amount">₹18,000 <span>raised</span></div>
-              <div class="goal-amount">Goal: ₹50,000</div>
-            </div>
-            <div class="progress-bar-track">
-              <div class="progress-bar-fill" style="width: 36%;"></div>
-            </div>
-            <div class="progress-meta">
-              <span class="pct">36% funded</span>
-              <span class="days-left">60 days left</span>
-            </div>
+    <!-- ─── GALLERY ─── -->
+    <section class="band" id="gallery">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <p class="kicker reveal">From the ground</p>
+            <h2 class="reveal">Moments of seva</h2>
           </div>
-          <a href="#" class="btn-fund">Donate to This Mission →</a>
+          <p class="lead reveal">Real moments, real people. Tap any photo to see it larger.</p>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"><!-- filled from gallery/photos.txt --></div>
+        <div class="videos" id="video-grid"><!-- filled from links.txt --></div>
+      </div>
+    </section>
+
+    <!-- ─── GET INVOLVED ─── -->
+    <section class="band involved" id="get-involved">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <p class="kicker reveal">Join us</p>
+            <h2 class="reveal">Be part of the change</h2>
+          </div>
+          <p class="lead reveal">There are many ways to help. Choose the one that speaks to your heart.</p>
+        </div>
+        <div class="inv-grid">
+          <div class="inv reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <h3>Volunteer</h3>
+            <p>Give your time and skills. Join our teams at health camps, teaching sessions, plantation drives and community events.</p>
+            <a href="#contact" class="btn btn-green js-interest" data-interest="Volunteer">Join as volunteer</a>
+          </div>
+          <div class="inv reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+            <h3>Donate</h3>
+            <p>Your contribution helps us continue our work across education, healthcare, rural development, animal welfare and environment.</p>
+            <a href="#donate" class="btn btn-saffron js-donate">Donate</a>
+          </div>
+          <div class="inv reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+            <h3>Partner with us</h3>
+            <p>We welcome CSR partnerships, institutional collaborations and alliances with other NGOs to multiply our impact.</p>
+            <a href="#contact" class="btn btn-green js-interest" data-interest="CSR / Partnership">Partner with us</a>
+          </div>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- ─── GALLERY ─── -->
-  <section id="gallery">
-    <div class="gallery-header">
-      <div>
-        <p class="section-label reveal">Our Impact</p>
-        <h2 class="section-title reveal reveal-delay-1">Moments from<br/>the Ground</h2>
+    <!-- ─── TEAM ─── -->
+    <section class="band" id="team">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <p class="kicker reveal">Our people</p>
+            <h2 class="reveal">The team behind the seva</h2>
+          </div>
+          <p class="lead reveal">A small group of dedicated people guiding our work on the ground.</p>
+        </div>
+        <div class="team-grid" id="team-grid"><!-- filled from TEAM below --></div>
+        <p class="note" id="team-note">Team details are being updated.</p>
       </div>
-      <p class="section-sub reveal reveal-delay-2">Real moments, real people. Every photo tells the story of a community transformed.</p>
-    </div>
+    </section>
 
-    <div class="gallery-grid" id="gallery-grid">
-      <!-- populated dynamically from gallery/photos.txt -->
-    </div>
-
-    <div class="video-grid" id="video-grid">
-      <!-- populated dynamically from links.txt -->
-    </div>
-  </section>
-
-  <!-- ─── GET INVOLVED ─── -->
-  <section id="get-involved">
-    <div class="involved-header">
-      <p class="section-label reveal">Join Us</p>
-      <h2 class="section-title reveal reveal-delay-1">Be Part of the Change</h2>
-      <p class="section-sub reveal reveal-delay-2">There are many ways to contribute. Choose what resonates with your heart and make a difference today.</p>
-    </div>
-
-    <div class="involved-grid">
-      <div class="involved-card reveal">
-        <div class="involved-icon">🤝</div>
-        <h3>Volunteer</h3>
-        <p>Give your time and skills. Join our on-ground teams for medical camps, education drives, and community events.</p>
-        <a href="mailto:contact@sarvmangalsewa.org" class="btn-involved btn-vol">Join as Volunteer</a>
+    <!-- ─── CONTACT ─── -->
+    <section class="band involved" id="contact">
+      <div class="wrap contact-grid">
+        <div class="reveal">
+          <p class="kicker">Get in touch</p>
+          <h2>We would love to hear from you</h2>
+          <p class="lead">Want to volunteer, partner with us, or simply learn more? Send us a message and our team will get back to you.</p>
+          <ul class="info" id="contact-info"><!-- filled from SITE below --></ul>
+          <div class="socials" id="socials"></div>
+        </div>
+        <form class="card reveal" id="contact-form" novalidate>
+          <div class="row2">
+            <label>Your name<input name="name" required autocomplete="name" /></label>
+            <label>Phone or email<input name="reply" required autocomplete="email" /></label>
+          </div>
+          <label>I'm interested in
+            <select name="interest" id="interest">
+              <option>General enquiry</option>
+              <option>Volunteer</option>
+              <option>Donation</option>
+              <option>CSR / Partnership</option>
+            </select>
+          </label>
+          <label>Message<textarea name="message" required></textarea></label>
+          <button class="btn btn-saffron" type="submit">Send message</button>
+          <p class="form-msg" id="form-msg" role="status"></p>
+        </form>
       </div>
-      <div class="involved-card reveal reveal-delay-1">
-        <div class="involved-icon">💛</div>
-        <h3>Donate</h3>
-        <p>Every rupee matters. Your donation directly funds education, healthcare, animal welfare, and environmental programs.</p>
-        <a href="#fundraisers" class="btn-involved btn-don">Donate Now</a>
-      </div>
-      <div class="involved-card reveal reveal-delay-2">
-        <div class="involved-icon">🌐</div>
-        <h3>Partner</h3>
-        <p>CSR partnerships, institutional collaborations, and NGO alliances are welcome. Let's multiply our impact together.</p>
-        <a href="mailto:contact@sarvmangalsewa.org" class="btn-involved btn-par">Partner With Us</a>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- ─── FOOTER ─── -->
   <footer>
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="logo-area">
-          <img src="Logo.jpg" alt="Logo" onerror="this.style.display='none'"/>
-          <span class="brand-name">Mission Sarvmangal Sewa Samiti</span>
-        </div>
-        <p>Guided by the principle of selfless service, we work tirelessly to create positive, lasting change across communities in Uttarakhand and beyond.</p>
-        <span class="reg">Reg. No: UK0640882025015186</span>
+    <div class="wrap f-grid">
+      <div>
+        <div class="f-brand"><img src="logo-512.jpg" alt="" loading="lazy" /><b>Mission Sarvmangal Sewa Samiti</b></div>
+        <p>Guided by the principle of selfless service, we work to bring positive, lasting change to communities across Uttarakhand.</p>
+        <span class="reg">Reg. No. UK0640882025015186</span>
+        <!-- Add once available:
+        <span class="reg">PAN: XXXXXXXXXX</span>
+        <span class="reg">80G / 12A registered</span>
+        -->
       </div>
-
-      <div class="footer-col">
-        <h4>Quick Links</h4>
+      <div>
+        <h4>Explore</h4>
         <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#programs">Our Programs</a></li>
-          <li><a href="#fundraisers">Fundraisers</a></li>
+          <li><a href="#about">About us</a></li>
+          <li><a href="#work">Our work</a></li>
           <li><a href="#gallery">Gallery</a></li>
-          <li><a href="#get-involved">Get Involved</a></li>
+          <li><a href="#get-involved">Get involved</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
-
-      <div class="footer-col">
-        <h4>Programs</h4>
-        <ul>
-          <li><a href="#">Education</a></li>
-          <li><a href="#">Healthcare</a></li>
-          <li><a href="#">Rural Development</a></li>
-          <li><a href="#">Animal Welfare</a></li>
-          <li><a href="#">Environment</a></li>
-        </ul>
+      <div>
+        <h4>Our work</h4>
+        <ul id="footer-work"></ul>
       </div>
-
-      <div class="footer-col">
-        <h4>Contact</h4>
+      <div>
+        <h4>Policies</h4>
         <ul>
-          <li><a href="mailto:contact@sarvmangalsewa.org">contact@sarvmangalsewa.org</a></li>
-          <li><a href="https://sarvmangalsewa.org">www.sarvmangalsewa.org</a></li>
-          <li><a href="#">Uttarakhand, India</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms &amp; conditions</a></li>
+          <li><a href="refund.html">Refund &amp; cancellation</a></li>
         </ul>
       </div>
     </div>
-
-    <div class="footer-bottom">
-      <p>© 2025 Mission Sarvmangal Sewa Samiti. All rights reserved.</p>
-      <span class="footer-tagline">निस्वार्थ सेवा परमो धर्मः</span>
+    <div class="f-bottom">
+      <p>© <span id="year" style="color:inherit">2025</span> Mission Sarvmangal Sewa Samiti. All rights reserved.</p>
+      <span lang="hi">निस्वार्थ सेवा परमो धर्मः</span>
     </div>
   </footer>
 
-  <div class="lightbox" id="lightbox">
-    <span class="lightbox-close" id="lightbox-close">&times;</span>
-    <img id="lightbox-img" src="" alt="Full size gallery photo"/>
+  <a class="wa-float" id="wa-float" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+  </a>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lb-btn lb-close" id="lb-close" aria-label="Close">&times;</button>
+    <button class="lb-btn lb-prev" id="lb-prev" aria-label="Previous photo">&#8249;</button>
+    <img id="lb-img" src="" alt="" />
+    <button class="lb-btn lb-next" id="lb-next" aria-label="Next photo">&#8250;</button>
   </div>
 
   <script>
-    // Build the gallery grid from gallery/photos.txt (one filename per line)
-    // and links.txt (one Instagram post/reel URL per line). Add or remove
-    // lines in those files to change what shows up here — no HTML editing needed.
-    async function fetchLines(url) {
-      try {
-        const res = await fetch(url, { cache: 'no-store' });
-        if (!res.ok) return [];
-        const text = await res.text();
-        return text.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-      } catch (e) {
-        return [];
-      }
+  {
+    /* ════════════════════════════════════════════════════════════
+       EDIT HERE — site details. Leave a value as '' to hide it.
+       ════════════════════════════════════════════════════════════ */
+    const SITE = {
+      email: 'contact@sarvmangalsewa.org',
+      phone: '',            // e.g. '+91 98765 43210'
+      whatsapp: '',         // digits only with country code, e.g. '919876543210'
+      address: 'Uttarakhand, India',
+      instagram: '',        // full profile URL
+      facebook: '',
+      youtube: '',
+      donateUrl: '',        // payment page link (e.g. Razorpay). Empty = "opening soon" message
+      upiId: '',            // e.g. 'sarvmangal@sbi'
+      bank: null            // e.g. { name: 'Mission Sarvmangal Sewa Samiti', account: '...', ifsc: '...', bank: '...' }
+    };
+
+    const WORK_AREAS = [
+      { title: 'Education', img: 'programs/education.jpg', alt: 'Children outside a freshly painted village school',
+        text: 'Helping village children learn with joy and confidence.',
+        points: ['School supplies and learning material', 'Brightening classrooms and schools', 'Literacy and skill-building sessions'] },
+      { title: 'Healthcare', img: 'programs/healthcare.jpg', alt: 'Children sharing a meal together',
+        text: 'Bringing basic health support closer to remote communities.',
+        points: ['Health and medical camps', 'Support with medicines and treatment', 'Nutrition and hygiene awareness'] },
+      { title: 'Rural Development', img: 'programs/rural.jpg', alt: 'A repaired and freshly painted village home',
+        text: 'Improving everyday life in the villages of the hills.',
+        points: ['Repairing and renovating homes', 'Support for families in need', 'Community infrastructure'] },
+      { title: 'Animal Welfare', img: 'programs/animal.jpg', alt: 'An injured cow recovering after treatment',
+        text: 'Caring for cows and stray animals, honouring their place in our culture.',
+        points: ['Treating injured and sick animals', 'Feed and shelter support', 'Gaushala care'] },
+      { title: 'Environment', img: 'programs/environment.jpg', alt: 'Children planting a sapling',
+        text: 'Protecting the land and forests for generations to come.',
+        points: ['Tree plantation drives', 'Cleanliness campaigns', 'Environmental awareness'] },
+      { title: 'Community & Culture', img: 'gallery/gallery-2.jpg', alt: 'Villagers seated together for a community bhandara',
+        text: 'Bringing people together and preserving our shared heritage.',
+        points: ['Community bhandaras', 'Restoring local temples', 'Festivals and gatherings'] }
+    ];
+
+    // Add real members here. 'photo' is optional (e.g. 'team/ramesh.jpg').
+    const TEAM = [
+      { name: 'Member name', role: 'President', photo: '' },
+      { name: 'Member name', role: 'Secretary', photo: '' },
+      { name: 'Member name', role: 'Treasurer', photo: '' },
+      { name: 'Member name', role: 'Coordinator', photo: '' }
+    ];
+    const TEAM_IS_PLACEHOLDER = true; // set to false once real names are added
+
+    /* ════════════════ end of editable section ════════════════ */
+
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const $ = id => document.getElementById(id);
+
+    const ICONS = {
+      mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
+      phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
+      pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+      instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+      facebook: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg>',
+      youtube: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.5 3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.5 31 31 0 0 0-.4-4.5zM9.8 15.3V8.7L15.5 12l-5.7 3.3z"/></svg>'
+    };
+
+    // Work areas
+    $('work-grid').innerHTML = WORK_AREAS.map(a => `
+      <article class="work-card reveal">
+        <figure><img src="${esc(a.img)}" alt="${esc(a.alt)}" loading="lazy" /></figure>
+        <div class="body">
+          <h3>${esc(a.title)}</h3>
+          <p>${esc(a.text)}</p>
+          <ul>${a.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+        </div>
+      </article>`).join('');
+    $('area-count').textContent = WORK_AREAS.length;
+    $('footer-work').innerHTML = WORK_AREAS.map(a => `<li><a href="#work">${esc(a.title)}</a></li>`).join('');
+
+    // Team
+    $('team-grid').innerHTML = TEAM.map(m => `
+      <div class="member reveal">
+        ${m.photo ? `<img class="avatar" src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy" />`
+                  : `<div class="avatar" aria-hidden="true">${esc((m.role || m.name).charAt(0))}</div>`}
+        <h3>${esc(m.name)}</h3>
+        <p>${esc(m.role)}</p>
+      </div>`).join('');
+    if (!TEAM_IS_PLACEHOLDER) $('team-note').remove();
+    if (!TEAM.length) $('team').remove();
+
+    // Contact info + socials
+    const info = [];
+    if (SITE.email) info.push(`<li><span class="ico">${ICONS.mail}</span><div><small>Email</small><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></div></li>`);
+    if (SITE.phone) info.push(`<li><span class="ico">${ICONS.phone}</span><div><small>Phone</small><a href="tel:${esc(SITE.phone.replace(/\s/g, ''))}">${esc(SITE.phone)}</a></div></li>`);
+    if (SITE.address) info.push(`<li><span class="ico">${ICONS.pin}</span><div><small>Address</small><span>${esc(SITE.address)}</span></div></li>`);
+    $('contact-info').innerHTML = info.join('');
+    $('socials').innerHTML = ['instagram', 'facebook', 'youtube'].filter(k => SITE[k])
+      .map(k => `<a href="${esc(SITE[k])}" target="_blank" rel="noopener" aria-label="${k}">${ICONS[k]}</a>`).join('');
+    if (SITE.whatsapp) {
+      const wa = $('wa-float');
+      wa.href = 'https://wa.me/' + SITE.whatsapp.replace(/\D/g, '');
+      wa.style.display = 'grid';
     }
 
-    function makePhotoItem(filename, index) {
-      const item = document.createElement('div');
-      item.className = 'g-item reveal';
-      item.innerHTML =
-        '<img src="gallery/' + filename + '" alt="Gallery photo ' + (index + 1) + '"' +
-        ' onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\'"/>' +
-        '<div class="gallery-placeholder"><span class="ph-icon">🖼️</span><span>' + filename + '</span></div>';
-      const img = item.querySelector('img');
-      img.addEventListener('click', () => openLightbox(img.src));
-      return item;
-    }
-
-    function openLightbox(src) {
-      const lightbox = document.getElementById('lightbox');
-      document.getElementById('lightbox-img').src = src;
-      lightbox.classList.add('open');
-    }
-
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('open');
-    }
-
-    function makeVideoItem(url) {
-      const item = document.createElement('div');
-      item.className = 'g-item g-item-video reveal';
-      item.innerHTML =
-        '<blockquote class="instagram-media" data-instgrm-permalink="' + url + '" data-instgrm-version="14"' +
-        ' style="background:#FFF; border:0; border-radius:16px; margin:0 auto; max-width:340px; width:100%;">' +
-        '<a href="' + url + '" target="_blank" rel="noopener">View this reel on Instagram</a></blockquote>' +
-        '<a class="video-watch-link" href="' + url + '" target="_blank" rel="noopener">Watch on Instagram ↗</a>';
-      return item;
-    }
-
-    async function buildGallery() {
-      const grid = document.getElementById('gallery-grid');
-      const videoGrid = document.getElementById('video-grid');
-      if (!grid || !videoGrid) return;
-
-      const [photos, links] = await Promise.all([
-        fetchLines('gallery/photos.txt'),
-        fetchLines('links.txt')
-      ]);
-
-      photos.forEach((filename, i) => grid.appendChild(makePhotoItem(filename, i)));
-      links.forEach(url => videoGrid.appendChild(makeVideoItem(url)));
-
-      if (links.length > 0) {
-        const s = document.createElement('script');
-        s.async = true;
-        s.src = 'https://www.instagram.com/embed.js';
-        document.body.appendChild(s);
-      }
-    }
-
-    (async function init() {
-      await buildGallery();
-
-      // Lightbox close handlers
-      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
-      document.getElementById('lightbox').addEventListener('click', (e) => {
-        if (e.target.id === 'lightbox') closeLightbox();
+    // Donate
+    if (SITE.donateUrl) {
+      document.querySelectorAll('.js-donate, #donate-main').forEach(a => {
+        a.href = SITE.donateUrl; a.target = '_blank'; a.rel = 'noopener';
       });
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeLightbox();
+      $('donate-note').textContent = 'You will be taken to our secure payment page.';
+    } else {
+      $('donate-main').addEventListener('click', e => { e.preventDefault(); $('donate-note').animate([{ opacity: .3 }, { opacity: 1 }], 600); });
+    }
+    const extra = [];
+    if (SITE.upiId) extra.push(`<div><b>UPI:</b> ${esc(SITE.upiId)}</div>`);
+    if (SITE.bank) extra.push(`<div><b>Bank transfer:</b> ${esc(SITE.bank.name)} · A/c ${esc(SITE.bank.account)} · IFSC ${esc(SITE.bank.ifsc)}${SITE.bank.bank ? ' · ' + esc(SITE.bank.bank) : ''}</div>`);
+    if (extra.length) { $('give-extra').innerHTML = extra.join(''); $('give-extra').hidden = false; }
+
+    // Mobile menu
+    const menuBtn = $('menu-btn'), links = $('nav-links');
+    const setMenu = open => { links.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+    menuBtn.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+    links.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+
+    // Interest buttons pre-select the form
+    document.querySelectorAll('.js-interest').forEach(b => b.addEventListener('click', () => { $('interest').value = b.dataset.interest; }));
+
+    // Contact form → opens the visitor's email app (or WhatsApp if set)
+    $('contact-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target, msg = $('form-msg');
+      if (!f.checkValidity()) { msg.textContent = 'Please fill in your name, contact and message.'; msg.classList.add('show'); return; }
+      const d = Object.fromEntries(new FormData(f));
+      const body = `Name: ${d.name}\nContact: ${d.reply}\nInterest: ${d.interest}\n\n${d.message}`;
+      const href = SITE.whatsapp
+        ? 'https://wa.me/' + SITE.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(body)
+        : 'mailto:' + SITE.email + '?subject=' + encodeURIComponent(d.interest + ' — ' + d.name) + '&body=' + encodeURIComponent(body);
+      window.location.href = href;
+      msg.textContent = SITE.whatsapp ? 'Opening WhatsApp with your message…' : `Opening your email app… If nothing happens, please write to us at ${SITE.email}.`;
+      msg.classList.add('show');
+    });
+
+    $('year').textContent = new Date().getFullYear();
+
+    // Gallery from gallery/photos.txt and links.txt (one entry per line)
+    const fetchLines = async url => {
+      try { const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) return []; return (await r.text()).split(/\r?\n/).map(s => s.trim()).filter(Boolean); }
+      catch (err) { return []; }
+    };
+    let photos = [], current = 0;
+    const lb = $('lightbox'), lbImg = $('lb-img');
+    const show = i => { current = (i + photos.length) % photos.length; lbImg.src = 'gallery/' + photos[current]; lbImg.alt = 'Gallery photo ' + (current + 1); };
+    const openLb = i => { show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; $('lb-close').focus(); };
+    const closeLb = () => { lb.classList.remove('open'); document.body.style.overflow = ''; };
+    $('lb-close').addEventListener('click', closeLb);
+    $('lb-prev').addEventListener('click', () => show(current - 1));
+    $('lb-next').addEventListener('click', () => show(current + 1));
+    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+    window.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+
+    // Scroll reveal
+    const revealer = 'IntersectionObserver' in window
+      ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); revealer.unobserve(en.target); } }), { threshold: 0.1 })
+      : null;
+    const watch = root => root.querySelectorAll('.reveal:not(.in)').forEach(el => revealer ? revealer.observe(el) : el.classList.add('in'));
+    watch(document);
+
+    (async () => {
+      const [ph, vids] = await Promise.all([fetchLines('gallery/photos.txt'), fetchLines('links.txt')]);
+      photos = ph;
+      const grid = $('gallery-grid');
+      grid.innerHTML = photos.map((p, i) => `<button class="g-item reveal" data-i="${i}" aria-label="Open photo ${i + 1}"><img src="gallery/${esc(p)}" alt="Moment from our work ${i + 1}" /></button>`).join('');
+      grid.querySelectorAll('img').forEach(img => {
+        const fit = () => { const r = img.naturalWidth / img.naturalHeight; img.parentElement.classList.toggle('wide', r > 1.6); img.parentElement.classList.toggle('tall', r < 0.8); };
+        img.complete && img.naturalWidth ? fit() : img.addEventListener('load', fit);
       });
-
-      // Scroll reveal
-      const reveals = document.querySelectorAll('.reveal');
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) { e.target.classList.add('visible'); }
-        });
-      }, { threshold: 0.12 });
-      reveals.forEach(r => observer.observe(r));
-
-      // Navbar scroll effect
-      const nav = document.querySelector('nav');
-      window.addEventListener('scroll', () => {
-        if (window.scrollY > 60) {
-          nav.style.background = 'rgba(255,255,255,0.92)';
-          nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.1)';
-        } else {
-          nav.style.background = 'rgba(255,255,255,0.72)';
-          nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.06)';
-        }
-      });
-
-      // Animate progress bars on scroll
-      const progressFills = document.querySelectorAll('.progress-bar-fill');
-      const progressObserver = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            const fill = e.target;
-            const targetWidth = fill.style.width;
-            fill.style.width = '0%';
-            setTimeout(() => { fill.style.width = targetWidth; }, 200);
-            progressObserver.unobserve(fill);
-          }
-        });
-      }, { threshold: 0.5 });
-      progressFills.forEach(f => progressObserver.observe(f));
+      grid.addEventListener('click', e => { const b = e.target.closest('.g-item'); if (b) openLb(+b.dataset.i); });
+      const urls = [...new Set(vids)];
+      $('video-grid').innerHTML = urls.map(u => `
+        <div class="video reveal">
+          <blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}" data-instgrm-version="14" style="background:#fff;border:0;border-radius:12px;margin:0 auto;max-width:340px;width:100%;"></blockquote>
+          <a class="watch" href="${esc(u)}" target="_blank" rel="noopener">Watch on Instagram ↗</a>
+        </div>`).join('');
+      if (urls.length) { const s = document.createElement('script'); s.async = true; s.src = 'https://www.instagram.com/embed.js'; document.body.appendChild(s); }
+      watch(document);
     })();
+  }
   </script>
 </body>
 </html>
